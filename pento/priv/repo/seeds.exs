@@ -12,11 +12,11 @@
 alias Pento.{Accounts, Catalog}
 
 # Create a seed user for development
-# {:ok, user} =
-#   Accounts.register_user(%{
-#     email: "jose@example.com",
-#     password: "password1234"
-#   })
+{:ok, user} =
+  Accounts.register_user(%{
+    email: "meraj.enigma@gmail.com",
+    password: "password1234"
+  })
 
 user = Accounts.get_user_by_email("meraj.enigma@gmail.com")
 
