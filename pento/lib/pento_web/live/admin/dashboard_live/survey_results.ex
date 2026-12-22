@@ -47,8 +47,14 @@ defmodule PentoWeb.Admin.DashboardLive.SurveyResults do
     assign(socket, :dataset, make_bar_chart_dataset(products_with_average_ratings))
   end
 
+  defp make_bar_chart_dataset([]), do: nil
+
   defp make_bar_chart_dataset(data) do
-    Contex.Dataset.new(data)
+    Contex.Dataset.new(data, ["product", "stars"])
+  end
+
+  defp assign_chart(%{assigns: %{dataset: nil}} = socket) do
+    assign(socket, :chart, nil)
   end
 
   defp assign_chart(%{assigns: %{dataset: dataset}} = socket) do
@@ -56,7 +62,14 @@ defmodule PentoWeb.Admin.DashboardLive.SurveyResults do
   end
 
   defp make_bar_chart(dataset) do
-    Contex.BarChart.new(dataset)
+    Contex.BarChart.new(dataset,
+      mapping: %{category_col: "product", value_cols: ["stars"]},
+      data_labels: true
+    )
+  end
+
+  defp assign_chart_svg(%{assigns: %{chart: nil}} = socket) do
+    assign(socket, :chart_svg, "")
   end
 
   defp assign_chart_svg(%{assigns: %{chart: chart}} = socket) do

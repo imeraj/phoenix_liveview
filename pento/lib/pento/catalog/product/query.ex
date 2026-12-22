@@ -72,7 +72,9 @@ defmodule Pento.Catalog.Product.Query do
   end
 
   def with_zero_ratings(query) do
-    select(query, [p], [{p.name, 0}])
+    query
+    |> select([p], {p.name, 0})
+    |> order_by([p], asc: p.name)
   end
 
   def with_average_ratings(query) do
