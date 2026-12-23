@@ -14,7 +14,7 @@ defmodule PentoWeb.RatingLive.Show do
 
     ~H"""
     <div>
-      <%= Phoenix.HTML.raw(@star_display) %>
+      {Phoenix.HTML.raw(@star_display)}
     </div>
     """
   end

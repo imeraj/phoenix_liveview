@@ -3,7 +3,8 @@
     for={@form}
     phx-submit="save"
     phx-target={@myself}
-    id={"rating-form-#{@id}"}>
+    id={"rating-form-#{@id}"}
+  >
     <div class="flex items-center gap-2">
       <.input
         field={@form[:stars]}

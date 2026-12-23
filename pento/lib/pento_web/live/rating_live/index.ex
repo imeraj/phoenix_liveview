@@ -12,7 +12,11 @@ defmodule PentoWeb.RatingLive.Index do
     <.heading products={@products} current_scope={@current_scope} />
     <div class="divide-y">
       <.product_rating
-        :for={{product,index} <- Enum.with_index(@products)} product={product} current_scope={@current_scope} index={index} />
+        :for={{product, index} <- Enum.with_index(@products)}
+        product={product}
+        current_scope={@current_scope}
+        index={index}
+      />
     </div>
     """
   end
@@ -37,17 +41,17 @@ defmodule PentoWeb.RatingLive.Index do
 
   def product_rating(assigns) do
     ~H"""
-    <div><%= @product.name %></div>
+    <div>{@product.name}</div>
     <%= if rating = List.first(@product.ratings) do %>
       <RatingLive.Show.stars rating={rating} />
     <% else %>
-    <div>
-      <.live_component
-        module={RatingLive.Form}
-        id={"rating-form-#{@product.id}"}
-        product={@product}
-        index={@index}
-        current_scope={@current_scope}
+      <div>
+        <.live_component
+          module={RatingLive.Form}
+          id={"rating-form-#{@product.id}"}
+          product={@product}
+          index={@index}
+          current_scope={@current_scope}
         />
       </div>
     <% end %>

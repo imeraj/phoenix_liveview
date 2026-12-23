@@ -18,23 +18,21 @@ defmodule PentoWeb.Admin.DashboardLive.SurveyResults do
   end
 
   def handle_event("age_group_filter", %{"age_group_filter" => age_group_filter}, socket) do
-    assign(socket, :age_group_filter, age_group_filter)
-
     {:noreply,
      socket
-     |> assign_age_group_filter()
+     |> assign_age_group_filter(age_group_filter)
      |> assign_products_with_average_ratings()
      |> assign_dataset()
      |> assign_chart()
      |> assign_chart_svg()}
   end
 
-  def assign_age_group_filter(socket, %{assigns: %{age_group_filter: age_group_filter}}) do
+  def assign_age_group_filter(socket, age_group_filter) do
     assign(socket, :age_group_filter, age_group_filter)
   end
 
   def assign_age_group_filter(socket) do
-    assign(socket, :age_group_filter, :all)
+    assign_new(socket, :age_group_filter, fn -> :all end)
   end
 
   def assign_products_with_average_ratings(

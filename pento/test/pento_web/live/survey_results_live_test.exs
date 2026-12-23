@@ -77,7 +77,7 @@ defmodule PentoWeb.Live.SurveyResultsLiveTest do
       user2 = user_fixture(@create_user2_attrs)
       scope2 = Accounts.Scope.for_user(user2)
       demographic_fixture(scope2, @create_demogpraphic2_attrs)
-      [user2: user2, scope2: scope2, socket: socket]
+      [user2: user2, scope2: scope2, socket: socket, product: product]
     end
 
     test "no ratings exist", %{socket: socket} do
