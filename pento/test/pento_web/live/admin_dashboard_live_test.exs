@@ -61,13 +61,13 @@ defmodule PentoWeb.AdminDashboardLiveTest do
       demographic_fixture(scope, @create_demographic_over_35_attrs)
       demographic_fixture(scope2, @create_demographic_18_to_25_attrs)
 
+      %{conn: conn, product: product, scope: scope, scope2: scope2}
+    end
+
+    test "it filters by age_group", %{conn: conn, product: product, scope: scope, scope2: scope2} do
       rating_fixture(scope, 5, product)
       rating_fixture(scope2, 2, product)
 
-      %{conn: conn, product: product}
-    end
-
-    test "it filters by age_group", %{conn: conn} do
       {:ok, view, _html} = live(conn, ~p"/admin/dashboard")
 
       assert has_element?(view, "#survey-results-chart")
@@ -90,6 +90,23 @@ defmodule PentoWeb.AdminDashboardLiveTest do
 
       assert html =~ "<title>5.00</title>"
       refute html =~ "<title>2.00</title>"
+    end
+
+    test "it updates to display newly created ratings", %{
+      conn: conn,
+      product: product,
+      scope: scope
+    } do
+      {:ok, view, _html} = live(conn, ~p"/admin/dashboard")
+
+      assert has_element?(view, "#survey-results-chart")
+      assert render(view) =~ ~r/<title\s*>0<\/title>/
+
+      rating_fixture(scope, 5, product)
+      PentoWeb.Endpoint.broadcast("survey_results", "ratings_created", %{})
+
+      assert render(view) =~ "<title>5.00</title>"
+      refute render(view) =~ ~r/<title\s*>0<\/title>/
     end
   end
 end
