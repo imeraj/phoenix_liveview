@@ -6,6 +6,9 @@ defmodule PentoWeb.SurveyLive.Index do
   alias PentoWeb.SurveyLive.Component
   alias PentoWeb.DemographicLive
   alias PentoWeb.RatingLive
+  alias PentoWeb.Endpoint
+
+  @survey_results_topic "survey_results"
 
   @impl true
   def render(assigns) do
@@ -19,9 +22,14 @@ defmodule PentoWeb.SurveyLive.Index do
           <DemographicLive.Show.details demographic={@demographic} />
           <RatingLive.Index.product_list
             products={@products}
-            current_scope={@current_scope} />
+            current_scope={@current_scope}
+          />
         <% else %>
-          <.live_component module={DemographicLive.Form} id="demographic-form" current_scope={@current_scope} />
+          <.live_component
+            module={DemographicLive.Form}
+            id="demographic-form"
+            current_scope={@current_scope}
+          />
         <% end %>
       </div>
     </Layouts.app>
@@ -57,6 +65,7 @@ defmodule PentoWeb.SurveyLive.Index do
   end
 
   defp handle_rating_created(socket, product, product_index) do
+    Endpoint.broadcast(@survey_results_topic, "ratings_created", %{})
     current_products = socket.assigns.products
     products = List.replace_at(current_products, product_index, product)
 
