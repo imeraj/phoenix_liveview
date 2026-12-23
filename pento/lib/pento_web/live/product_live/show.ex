@@ -1,4 +1,5 @@
 defmodule PentoWeb.ProductLive.Show do
+  alias PentoWeb.Presence
   use PentoWeb, :live_view
 
   alias Pento.Catalog
@@ -37,10 +38,13 @@ defmodule PentoWeb.ProductLive.Show do
       Catalog.subscribe_products(socket.assigns.current_scope)
     end
 
+    product = Catalog.get_product!(socket.assigns.current_scope, id)
+    maybe_track_user(product, socket)
+
     {:ok,
      socket
      |> assign(:page_title, "Show Product")
-     |> assign(:product, Catalog.get_product!(socket.assigns.current_scope, id))}
+     |> assign(:product, product)}
   end
 
   @impl true
@@ -65,4 +69,13 @@ defmodule PentoWeb.ProductLive.Show do
       when type in [:created, :updated, :deleted] do
     {:noreply, socket}
   end
+
+  defp maybe_track_user(
+         product,
+         %{assigns: %{live_action: :show, current_scope: current_scope}} = socket
+       ) do
+    if connected?(socket), do: Presence.track_user(self(), product, current_scope.user.email)
+  end
+
+  defp maybe_track_user(_product, _socket), do: nil
 end
