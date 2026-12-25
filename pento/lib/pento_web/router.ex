@@ -67,6 +67,8 @@ defmodule PentoWeb.Router do
       live("/survey", SurveyLive.Index, :index)
 
       live("/admin/dashboard", Admin.DashboardLive.Index, :index)
+
+      live "/game/:puzzle", GameLive
     end
 
     post("/users/update-password", UserSessionController, :update_password)

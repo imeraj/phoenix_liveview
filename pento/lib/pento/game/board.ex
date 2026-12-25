@@ -25,7 +25,7 @@ defmodule Pento.Game.Board do
 
     pento_shapes =
       [board.active_pento | board.completed_pentos]
-      |> Enun.reverse()
+      |> Enum.reverse()
       |> Enum.filter(& &1)
       |> Enum.map(&Pentomino.to_shape/1)
 
