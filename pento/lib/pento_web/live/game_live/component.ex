@@ -2,6 +2,7 @@ defmodule PentoWeb.GameLive.Component do
   use Phoenix.Component
 
   alias Pento.Game.Pentomino
+  alias Phoenix.LiveView.JS
 
   import PentoWeb.GameLive.Colors
 
@@ -17,10 +18,11 @@ defmodule PentoWeb.GameLive.Component do
 
   def point(assigns) do
     ~H"""
-    <use
-      xlink:href="#pento-point"
+    <rect
       x={convert(@x)}
       y={convert(@y)}
+      width="10"
+      height="10"
       fill={@fill}
       phx-click="pick"
       phx-value-name={@name}
@@ -35,9 +37,6 @@ defmodule PentoWeb.GameLive.Component do
   def canvas(assigns) do
     ~H"""
     <svg viewBox={@view_box}>
-      <defs>
-        <rect id="pento-point" width="10" height="10" />
-      </defs>
       {render_slot(@inner_block)}
     </svg>
     """
@@ -55,16 +54,14 @@ defmodule PentoWeb.GameLive.Component do
     """
   end
 
+  attr :id, :string, default: "pento-palette"
   attr :shape_names, :list, required: true
   attr :completed_shape_names, :list, default: []
 
   def palette(assigns) do
     ~H"""
-    <div id="pento-palette">
+    <div id={@id}>
       <svg viewBox="0 0 500 125">
-        <defs>
-          <rect id="palette-point" width="10" height="10" />
-        </defs>
         <%= for shape <- palette_shapes(@shape_names) do %>
           <.palette_shape
             points={shape.points}
@@ -96,15 +93,67 @@ defmodule PentoWeb.GameLive.Component do
 
   def palette_point(assigns) do
     ~H"""
-    <use
-      xlink:href="#palette-point"
+    <rect
       x={convert(@x)}
       y={convert(@y)}
+      width="10"
+      height="10"
       fill={@fill}
       phx-click="pick"
       phx-value-name={@name}
       phx-target="#board-component"
     />
+    """
+  end
+
+  def help(assigns) do
+    ~H"""
+    <div class="relative">
+      <.help_button />
+      <.help_page />
+    </div>
+    """
+  end
+
+  attr :class, :string, default: "h-8 w-8 text-slate hover:text-slate-400"
+
+  def help_button(assigns) do
+    ~H"""
+    <button
+      phx-click={JS.toggle(to: "#info", in: "fade-in", out: "fade-out")}
+      class="text-slate hover:text-slate-400"
+    >
+      <.icon name="hero-question-mark-circle-solid" class="h-8 w-8" />
+    </button>
+    """
+  end
+
+  attr :name, :string, required: true
+  attr :class, :string, default: "size-4"
+
+  def icon(%{name: "hero-" <> _} = assigns) do
+    ~H"""
+    <span class={[@name, @class]} />
+    """
+  end
+
+  def help_page(assigns) do
+    ~H"""
+    <div
+      id="info"
+      class="absolute right-0 top-10 bg-base-100 border-2 border-base-300
+             text-base-content p-4 z-10 w-80 shadow-lg rounded hidden"
+    >
+      <ul class="list-disc list-inside">
+        <li>Click on a pento to pick it up</li>
+        <li>Drop a pento with a space</li>
+        <li>Pentos can't overlap</li>
+        <li>Pentos must be fully on the board</li>
+        <li>Rotate a pento with shift</li>
+        <li>Flip a pento with enter</li>
+        <li>Place all the pentos to win</li>
+      </ul>
+    </div>
     """
   end
 

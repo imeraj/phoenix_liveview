@@ -13,6 +13,11 @@ defmodule Pento.Game.Pentomino do
     Shape.new(pento.name, pento.rotation, pento.reflected, pento.location)
   end
 
+  def overlapping?(pento1, pento2) do
+    {p1, p2} = {to_shape(pento1).points, to_shape(pento2).points}
+    Enum.count(p1 -- p2) != 5
+  end
+
   def rotate(%{rotation: degrees} = p) do
     %{p | rotation: rem(degrees + 90, 360)}
   end

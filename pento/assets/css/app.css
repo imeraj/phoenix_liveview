@@ -239,3 +239,21 @@ h3 {
 p {
     padding-left: 20px;
 }
+
+.fade-in {
+    animation: fade-in 200ms ease-in-out;
+}
+
+.fade-out {
+    animation: fade-out 200ms ease-in-out;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
